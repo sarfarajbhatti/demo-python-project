@@ -9,7 +9,7 @@ pipeline {
             steps {
 
                 git branch: 'main',
-                url: 'https://github.com/Nikunj-Java/python_jenkins_ci.git'
+                url: 'https://github.com/sarfarajbhatti/demo-python-project.git'
             }
         }
 
