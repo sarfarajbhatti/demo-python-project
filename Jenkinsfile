@@ -1,3 +1,4 @@
+```groovy
 pipeline {
 
     agent any
@@ -60,12 +61,34 @@ pipeline {
 
         success {
 
-            echo 'Calculator CI Pipeline Successful! ✅'
+            emailext(
+                subject: 'Jenkins Build SUCCESS ✅',
+                body: '''
+                <h2>Build Successful 🚀</h2>
+
+                <p>Your Jenkins Pipeline executed successfully.</p>
+
+                <p><b>Project:</b> demo-python-project</p>
+
+                <p>All stages completed successfully ✅</p>
+                ''',
+                to: 'bhattisarfarajkhan97@gmail.com'
+            )
         }
 
         failure {
 
-            echo 'Pipeline Failed! ❌'
+            emailext(
+                subject: 'Jenkins Build FAILED ❌',
+                body: '''
+                <h2>Build Failed ❌</h2>
+
+                <p>Your Jenkins Pipeline execution failed.</p>
+
+                <p>Please check Jenkins Console Output.</p>
+                ''',
+                to: 'bhattisarfarajkhan97@gmail.com'
+            )
         }
 
         always {
@@ -74,3 +97,4 @@ pipeline {
         }
     }
 }
+```
